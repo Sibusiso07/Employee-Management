@@ -13,7 +13,7 @@ export default function DashboardPage() {
           On Leave: 0
         </div>
         <div className="bg-white p-5 rounded-2xl shadow border-l-4 border-red-500">
-          Cases: 0
+          Disciplinary Cases: 0
         </div>
       </div>
     </div>

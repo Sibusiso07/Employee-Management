@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import EmployeeModal from "@/app/components/EmployeeModal";
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState([]);
+  const [open, setOpen] = useState(false);
 
   const fetchEmployees = async () => {
     const res = await fetch("/api/employees");
@@ -19,7 +21,10 @@ export default function EmployeesPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-indigo-700">Employees</h1>
-        <button className="bg-indigo-600 text-white px-4 py-2 rounded-xl hover:bg-indigo-700">
+        <button
+          onClick={() => setOpen(true)}
+          className="bg-indigo-600 text-white px-4 py-2 rounded-xl hover:bg-indigo-700"
+        >
           Add Employee
         </button>
       </div>
@@ -34,8 +39,8 @@ export default function EmployeesPage() {
               <th className="p-3 text-center">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            {/* {employees.map((emp) => (
+          {/* <tbody>
+            {employees.map((emp) => (
               <tr key={emp.employee_id} className="border-t hover:bg-gray-50">
                 <td className="p-3">{emp.employee_number}</td>
                 <td className="p-3">
@@ -51,10 +56,18 @@ export default function EmployeesPage() {
                   </button>
                 </td>
               </tr>
-            ))} */}
-          </tbody>
+            ))}
+          </tbody> */}
         </table>
       </div>
+
+      {/* MODAL */}
+      {open && (
+        <EmployeeModal
+          onClose={() => setOpen(false)}
+          onSuccess={fetchEmployees}
+        />
+      )}
     </div>
   );
 }
